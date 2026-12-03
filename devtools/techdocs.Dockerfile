@@ -1,1 +1,1 @@
-FROM ghcr.io/coopnorge/engineering-docker-images/e0/techdocs:latest@sha256:e9a85e2e512cb088e6e0f51214c73c2b84f07bc0a511c7b6e75a6c69f5844149
+FROM ghcr.io/coopnorge/engineering-docker-images/e0/techdocs:latest@sha256:e064e88b2d564b1e30284178212fb7eb09155083ed86c0f9183211263e12ee8a
