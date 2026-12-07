@@ -94,14 +94,16 @@ if (runConfigValidator || scenarios.length > 0) {
     }
 
     if (runConfigValidator) {
-      test('presets pass renovate-config-validator --strict', { timeout: 300_000 }, async () => {
+      test('presets and repo config pass renovate-config-validator --strict', { timeout: 300_000 }, async () => {
         const dir = join(outputDir, 'config-validator');
         await rm(dir, { recursive: true, force: true });
-        await mkdir(dir, { recursive: true });
+        await mkdir(join(dir, '.github'), { recursive: true });
         for (const [name, content] of Object.entries(presets)) {
           await writeFile(join(dir, name), content);
         }
-        const names = Object.keys(presets).sort();
+        const repoConfig = '.github/renovate.json5';
+        await writeFile(join(dir, repoConfig), await readSourceFile(repoConfig));
+        const names = [...Object.keys(presets).sort(), repoConfig];
         try {
           await execFile('docker', [
             'run', '--rm', '--volume', `${dir}:/presets:ro`, '--workdir', '/presets', image,
