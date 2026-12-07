@@ -2,15 +2,29 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "packageRules": [
         {
-            "description": "No update cooldown for internal coopnorge terraform modules",
+            "description": "No update cooldown and derive GitHub sourceUrl and release links for internal coopnorge terraform modules",
             "minimumReleaseAge": null, // 0 days
             "prCreation": "immediate",
             "matchManagers": [
                 "terraform"
             ],
             "matchPackageNames": [
-                "/^spacelift\\.io/coopnorge/.*/"
+                "/^spacelift\\.io/coopnorge/[^/]+/[^/]+$/"
             ],
+            "sourceUrl": "https://github.com/coopnorge/terraform-{{{lookup (split packageName '/') 3}}}-{{{lookup (split packageName '/') 2}}}",
+            "prBodyDefinitions": {
+                "Change": "`{{{displayFrom}}}` → {{#if newVersion}}[`{{{displayTo}}}`]({{{sourceUrl}}}/releases/tag/{{{prettyNewVersion}}}){{else}}`{{{displayTo}}}`{{/if}}"
+            },
+        },
+        {
+            "description": "Override sourceUrl for spacelift.io/coopnorge/domain/dataplatform whose repository name differs from convention",
+            "matchManagers": [
+                "terraform"
+            ],
+            "matchPackageNames": [
+                "spacelift.io/coopnorge/domain/dataplatform"
+            ],
+            "sourceUrl": "https://github.com/coopnorge/terraform-data-platform-domain",
         },
         {
             "description": "Group google and google-beta terraform provider updates together",
