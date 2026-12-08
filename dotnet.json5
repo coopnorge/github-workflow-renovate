@@ -27,24 +27,16 @@
             "allowedVersions": "<=6.8.1",
          },
         {
-            "description": "Label nuget updates with their update type so policy-bot can tell them apart",
+            "description": "Label nuget updates with their update type (major, minor, patch) so policy-bot can tell them apart",
+            "matchManagers": ["nuget"],
+            "addLabels": ["{{updateType}}"],
+            "automerge": true,
+        },
+        {
+            "description": "Major nuget updates can be breaking and need a human review",
             "matchManagers": ["nuget"],
             "matchUpdateTypes": ["major"],
-            "addLabels": ["major"],
-            // Major updates can be breaking and need a human review
             "automerge": false,
-        },
-        {
-            "matchManagers": ["nuget"],
-            "matchUpdateTypes": ["minor"],
-            "addLabels": ["minor"],
-            "automerge": true,
-        },
-        {
-            "matchManagers": ["nuget"],
-            "matchUpdateTypes": ["patch"],
-            "addLabels": ["patch"],
-            "automerge": true,
         },
     ],
 }
