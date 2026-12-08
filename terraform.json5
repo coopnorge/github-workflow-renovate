@@ -1,6 +1,21 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "packageRules": [
+        // Temporary: remove once https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844 is fixed
+        {
+            "description": "Do not update providers or modules from the public Terraform registry (spacelift.io modules are still updated)",
+            "enabled": false,
+            "matchManagers": [
+                "terraform"
+            ],
+            "matchDatasources": [
+                "terraform-provider",
+                "terraform-module"
+            ],
+            "matchPackageNames": [
+                "!/^spacelift\\.io//"
+            ],
+        },
         {
             "description": "No update cooldown and derive GitHub sourceUrl and release links for internal coopnorge terraform modules",
             "minimumReleaseAge": null, // 0 days
