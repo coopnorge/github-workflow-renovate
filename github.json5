@@ -40,8 +40,13 @@
     ],
     "packageRules": [
         {
+            "description": "Pin third-party GitHub Actions and reusable workflows to commit SHAs",
             "matchManagers": [
                 "github-actions",
+            ],
+            "matchDepTypes": [
+                "action",
+                "workflow",
             ],
             "pinDigests": true,
             "matchPackageNames": [
