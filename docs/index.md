@@ -238,6 +238,10 @@ Useful environment variables:
 
 - `RENOVATE_TEST_SCENARIO=github-internal-main-ref,python-grouping` runs only
   these scenarios.
+- `RENOVATE_TEST_CONCURRENCY=4` sets how many scenarios run in parallel
+  (defaults to up to 4 based on available CPUs). Set to `1` to run sequentially.
+- `RENOVATE_TEST_SHARD=1/4` runs one shard (`<index>/<total>`) of the scenarios,
+  used by CI to split tests across runners.
 - `RENOVATE_TEST_REF=<commit>` tests `renovate.yaml` and the presets of a commit
   instead of your working tree, for example to find the change that introduced a
   regression.
