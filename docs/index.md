@@ -52,10 +52,6 @@ used.
 If you have auto-merge workflows, configure policy-bot with the username
 `renovate-coop-norge[bot]` to allow auto-merging.
 
-NuGet minor and patch updates are auto-merged. Major updates are not. NuGet
-pull requests are labeled `major`, `minor` or `patch`, so policy-bot can skip
-its approval rule for majors with `labels: has_none: ["major"]`.
-
 ### Helm image tag detection
 
 Renovate uses the `helm-values` manager to detect Docker image updates in Helm
