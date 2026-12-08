@@ -25,6 +25,26 @@
                 "Microsoft.Azure.Functions.Worker.Extensions.Storage.Blobs",
             ],
             "allowedVersions": "<=6.8.1",
-         }
+         },
+        {
+            "description": "Label nuget updates with their update type so policy-bot can tell them apart",
+            "matchManagers": ["nuget"],
+            "matchUpdateTypes": ["major"],
+            "addLabels": ["major"],
+            // Major updates can be breaking and need a human review
+            "automerge": false,
+        },
+        {
+            "matchManagers": ["nuget"],
+            "matchUpdateTypes": ["minor"],
+            "addLabels": ["minor"],
+            "automerge": true,
+        },
+        {
+            "matchManagers": ["nuget"],
+            "matchUpdateTypes": ["patch"],
+            "addLabels": ["patch"],
+            "automerge": true,
+        },
     ],
 }
