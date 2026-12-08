@@ -59,14 +59,18 @@ jobs:
   renovate-tests:
     # Runs the Renovate image of renovate.yaml with the presets against test
     # repositories, see "Regression tests" in docs/index.md.
-    name: "Renovate regression tests"
+    name: "Renovate regression tests (${{ matrix.shard }}/4)"
     needs: setup
     if: needs.setup.outputs.run-renovate-tests == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     concurrency:
-      group: ${{ github.repository }}-${{ github.workflow }}-renovate-tests-${{ github.ref }}
+      group: ${{ github.repository }}-${{ github.workflow }}-renovate-tests-${{ matrix.shard }}-${{ github.ref }}
       cancel-in-progress: true
     defaults:
       run:
@@ -80,11 +84,13 @@ jobs:
           cache-dependency-path: tests/package-lock.json
       - run: npm ci
       - run: npm test
+        env:
+          RENOVATE_TEST_SHARD: ${{ matrix.shard }}/4
       - name: Upload Renovate logs
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: renovate-test-output
+          name: renovate-test-output-shard-${{ matrix.shard }}
           path: tests/.output/
           include-hidden-files: true
 

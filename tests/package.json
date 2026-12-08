@@ -7,7 +7,7 @@
     "node": ">=24.11.0"
   },
   "scripts": {
-    "test": "node --test --test-concurrency=1 --test-reporter=spec workflow.test.mjs renovate.test.mjs",
+    "test": "node --test --test-reporter=spec workflow.test.mjs renovate.test.mjs",
     "test:workflow": "node --test --test-reporter=spec workflow.test.mjs"
   },
   "devDependencies": {
