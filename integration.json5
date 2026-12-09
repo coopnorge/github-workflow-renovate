@@ -1,0 +1,19 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "packageRules": [
+        // Automerge minor and patch updates, labeled with the update type
+        {
+            "matchManagers": ["nuget"],
+            "matchUpdateTypes": ["patch", "minor"],
+            "addLabels": ["{{updateType}}"],
+            "automerge": true,
+        },
+        // Disable automerge for major updates, since they can be breaking and need a review
+        {
+            "matchManagers": ["nuget"],
+            "matchUpdateTypes": ["major"],
+            "addLabels": ["{{updateType}}"],
+            "automerge": false,
+        },
+    ],
+}
