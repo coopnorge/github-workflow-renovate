@@ -1,5 +1,6 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": ["github>coopnorge/github-workflow-renovate"],
     "packageRules": [
         // Automerge minor and patch updates, labeled with the update type
         {
