@@ -20,7 +20,23 @@
         // with mixed update types, pick the single highest-impact type (like release-drafter)
         // instead of Renovate's default {{updateType}}, which only promotes major and
         // otherwise takes the alphabetically first upgrade.
-        "{{#if (includes (lookupArray upgrades 'updateType') 'major')}}renovate:major{{else if (includes (lookupArray upgrades 'updateType') 'replacement')}}renovate:replacement{{else if (includes (lookupArray upgrades 'updateType') 'rollback')}}renovate:rollback{{else if (includes (lookupArray upgrades 'updateType') 'minor')}}renovate:minor{{else if (includes (lookupArray upgrades 'updateType') 'patch')}}renovate:patch{{else if (includes (lookupArray upgrades 'updateType') 'bump')}}renovate:bump{{else if (includes (lookupArray upgrades 'updateType') 'pin')}}renovate:pin{{else if (includes (lookupArray upgrades 'updateType') 'pinDigest')}}renovate:pinDigest{{else if (includes (lookupArray upgrades 'updateType') 'digest')}}renovate:digest{{else if (includes (lookupArray upgrades 'updateType') 'lockFileMaintenance')}}renovate:lockFileMaintenance{{else if (includes (lookupArray upgrades 'updateType') 'lockfileUpdate')}}renovate:lockfileUpdate{{else if updateType}}renovate:{{updateType}}{{/if}}"
+        "{{~#if updateType}}renovate:\
+        {{~#with (lookupArray upgrades 'updateType') as |types|~}}\
+            {{~#if (includes types 'major')}}major\
+            {{~else if (includes types 'replacement')}}replacement\
+            {{~else if (includes types 'rollback')}}rollback\
+            {{~else if (includes types 'minor')}}minor\
+            {{~else if (includes types 'patch')}}patch\
+            {{~else if (includes types 'bump')}}bump\
+            {{~else if (includes types 'pin')}}pin\
+            {{~else if (includes types 'pinDigest')}}pinDigest\
+            {{~else if (includes types 'digest')}}digest\
+            {{~else if (includes types 'lockFileMaintenance')}}lockFileMaintenance\
+            {{~else if (includes types 'lockfileUpdate')}}lockfileUpdate\
+            {{~else}}{{../updateType}}\
+            {{~/if~}}\
+        {{~/with~}}\
+        {{~/if~}}"
     ],
     "semanticCommits": "auto",
     "semanticCommitType": "chore",
