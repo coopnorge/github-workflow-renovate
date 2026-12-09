@@ -237,10 +237,16 @@ export class Gitea {
       const pulls = await this.api('GET', `/repos/${GITEA_USER}/${name}/pulls?state=all&limit=50`);
       for (const pr of pulls) {
         const diff = await git(dir, 'diff', '-U0', '--no-color', '--no-renames', pr.merge_base, `refs/remotes/pull/${pr.number}`);
+        const body = pr.body ?? '';
         // head.ref becomes refs/pull/N/head once the branch is deleted after merge.
         result[pr.head.label] = {
           changes: parseDiff(diff),
-          pr: { title: pr.title, state: pr.merged ? 'merged' : pr.state, body: pr.body ?? '' },
+          pr: {
+            title: pr.title,
+            state: pr.merged ? 'merged' : pr.state,
+            labels: parseRenovateDebugLabels(body),
+            body,
+          },
         };
       }
       const branches = (await git(dir, 'for-each-ref', '--format=%(refname:strip=3)', 'refs/remotes/origin/renovate/'))
@@ -254,6 +260,19 @@ export class Gitea {
       await rm(dir, { recursive: true, force: true });
     }
   }
+}
+
+/**
+ * Extracts the sorted label list from Renovate's `<!--renovate-debug:...-->`
+ * footer in a PR body. Renovate writes the exact result of `prepareLabels()`
+ * there, whereas Gitea silently drops any label that was not pre-created on
+ * the repository.
+ */
+export function parseRenovateDebugLabels(body) {
+  const match = body.match(/<!--renovate-debug:([A-Za-z0-9+/=]+)-->/);
+  if (!match) return [];
+  const data = JSON.parse(Buffer.from(match[1], 'base64').toString('utf8'));
+  return Array.isArray(data.labels) ? [...data.labels].sort() : [];
 }
 
 /** Turns `git diff -U0` output into `{ path: ['-old line', '+new line', ...] }`. */

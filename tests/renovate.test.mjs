@@ -181,6 +181,13 @@ if (runConfigValidator || scenarios.length > 0) {
               check(() => assert.equal(actualPr[field], pr[field], `PR ${field} of ${branch}`));
             }
           }
+          if (pr.labels !== undefined) {
+            check(() => assert.deepEqual(
+              [...actualPr.labels].sort(),
+              [...pr.labels].sort(),
+              `PR labels of ${branch}`,
+            ));
+          }
           for (const text of pr.bodyIncludes ?? []) {
             check(() => assert.ok(actualPr.body.includes(text), `PR body of ${branch} should include:\n${text}\n\nBody:\n${actualPr.body}`));
           }
