@@ -7,17 +7,17 @@ export function imageDigest(label) {
 }
 
 /**
- * Docker Hub responses for an official image (`library/<image>`), as used by
- * Renovate's docker datasource. Docker Hub dates a tag by when it was last
- * pushed, not by when the version was released. Every tag is a multi-arch image,
- * so Renovate takes the new digest from the Docker Hub tag list.
+ * Docker Hub responses for an image (`library/<image>` or `<namespace>/<image>`),
+ * as used by Renovate's docker datasource. Docker Hub dates a tag by when it was
+ * last pushed, not by when the version was released. Every tag is a multi-arch
+ * image, so Renovate takes the new digest from the Docker Hub tag list.
  *
- * @param {string} image image name, such as `golang`
+ * @param {string} image image name, such as `golang` or `renovate/renovate`
  * @param {Record<string, { pushed: string, digest: string }>} tags tag -> last
  *   push time (ISO timestamp) and digest of the image index
  */
 export function dockerHubImage(image, tags) {
-  const repository = `library/${image}`;
+  const repository = image.includes('/') ? image : `library/${image}`;
   const registry = `https://index.docker.io/v2/${repository}`;
   const results = Object.entries(tags)
     .map(([name, { pushed, digest }], index) => ({

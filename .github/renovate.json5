@@ -5,14 +5,24 @@
     ],
     "customManagers": [
         {
+            // Look up Renovate releases on Docker Hub (`renovate/renovate`) instead of GHCR
+            // or GitHub Releases: GHCR does not return release timestamps so minimumReleaseAge
+            // holds updates forever, and using one datasource for both files guarantees they
+            // resolve to the same version and digest (Renovate publishes identical multi-arch
+            // manifest digests to Docker Hub and GHCR).
             "customType": "regex",
-            "managerFilePatterns": ["/^\\.github/workflows/renovate\\.yaml$/"],
-            "matchStrings": [
-                "RENOVATE_VERSION:\\s*(?<currentValue>[0-9.]+)"
+            "managerFilePatterns": [
+                "/^\\.github/workflows/renovate\\.yaml$/",
+                "/^images/terraform-modules\\.Dockerfile$/",
             ],
-            "datasourceTemplate": "github-releases",
-            "depNameTemplate": "renovatebot/renovate",
-            "versioningTemplate": "semver",
+            "matchStrings": [
+                "RENOVATE_VERSION:\\s*(?<currentValue>[0-9.]+)",
+                "FROM ghcr\\.io/renovatebot/renovate:(?<currentValue>[0-9.]+)@(?<currentDigest>sha256:[a-f0-9]+)",
+            ],
+            "datasourceTemplate": "docker",
+            "depNameTemplate": "ghcr.io/renovatebot/renovate",
+            "packageNameTemplate": "renovate/renovate",
+            "versioningTemplate": "docker",
         },
         {
             "customType": "regex",
@@ -29,12 +39,17 @@
     ],
     "packageRules": [
         {
+            "description": "Handled by the custom regex manager using Docker Hub for release timestamps",
+            "matchManagers": ["dockerfile"],
+            "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
+            "enabled": false,
+        },
+        {
             "groupName": "renovate version",
             "groupSlug": "renovate",
             "matchPackageNames": [
-                "ghcr.io/renovatebot/renovate",
+                "renovate/renovate",
                 "renovatebot/github-action",
-                "renovatebot/renovate",
             ],
         },
     ],

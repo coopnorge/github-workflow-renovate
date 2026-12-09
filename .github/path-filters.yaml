@@ -14,5 +14,6 @@ techdocs:
 renovate:
   - '*.json'
   - '*.json5'
+  - '.github/renovate.json5'
   - '.github/workflows/renovate.yaml'
   - 'tests/**'
