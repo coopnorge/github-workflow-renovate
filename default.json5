@@ -14,7 +14,29 @@
     "labels": [
         "dependencies",
         "renovate",
-        "{{depName}}"
+        "{{depName}}",
+        // Namespace update-type labels as renovate:<updateType> so bare major/minor/patch
+        // labels never collide with release-drafter's version-resolver. For grouped PRs
+        // with mixed update types, pick the single highest-impact type (like release-drafter)
+        // instead of Renovate's default {{updateType}}, which only promotes major and
+        // otherwise takes the alphabetically first upgrade.
+        "{{~#if updateType}}renovate:\
+        {{~#with (lookupArray upgrades 'updateType') as |types|~}}\
+            {{~#if (includes types 'major')}}major\
+            {{~else if (includes types 'replacement')}}replacement\
+            {{~else if (includes types 'rollback')}}rollback\
+            {{~else if (includes types 'minor')}}minor\
+            {{~else if (includes types 'patch')}}patch\
+            {{~else if (includes types 'bump')}}bump\
+            {{~else if (includes types 'pin')}}pin\
+            {{~else if (includes types 'pinDigest')}}pinDigest\
+            {{~else if (includes types 'digest')}}digest\
+            {{~else if (includes types 'lockFileMaintenance')}}lockFileMaintenance\
+            {{~else if (includes types 'lockfileUpdate')}}lockfileUpdate\
+            {{~else}}{{../updateType}}\
+            {{~/if~}}\
+        {{~/with~}}\
+        {{~/if~}}"
     ],
     "semanticCommits": "auto",
     "semanticCommitType": "chore",

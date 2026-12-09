@@ -47,6 +47,31 @@ expected at `devtools/renovate.Dockerfile`. If this file exists, it is used. If
 this file does not exist, the latest version of the default renovate image is
 used.
 
+### Pull request labels
+
+By default, every Renovate PR across all ecosystems gets the labels:
+
+- `dependencies`
+- `renovate`
+- `<depName>`
+- `renovate:<updateType>` (for example `renovate:patch`, `renovate:minor`,
+  `renovate:major`, `renovate:digest`, `renovate:pin`, `renovate:pinDigest`)
+
+The update-type label is namespaced with `renovate:` so it does not collide with
+bare `major`, `minor`, and `patch` labels used by `release-drafter` to determine
+the repository's own release version.
+
+For grouped PRs containing mixed update types, Renovate assigns a single
+`renovate:<updateType>` label for the highest-impact update in the group, in
+precedence order:
+
+`major` > `replacement` > `rollback` > `minor` > `patch` > `bump` > `pin` >
+`pinDigest` > `digest` > `lockFileMaintenance` > `lockfileUpdate`
+
+This ensures policy-bot rules matching a lower-impact label (such as
+`renovate:patch`) cannot accidentally match a grouped PR that also contains a
+`minor` or `major` update.
+
 ### Policy bot config update for auto-merge
 
 If you have auto-merge workflows, configure policy-bot with the username
@@ -221,8 +246,8 @@ Each test:
    nothing. Between runs, a successful CI status is reported on the Renovate
    branches, so Renovate can auto-merge.
 5. Compares the changed lines on each Renovate branch and the pull request
-   title, state and body with the scenario. Renovate warnings and errors, and
-   requests without mock data, also fail the test.
+   title, state, labels and body with the scenario. Renovate warnings and
+   errors, and requests without mock data, also fail the test.
 
 `renovate-config-validator --strict` also checks the presets.
 
