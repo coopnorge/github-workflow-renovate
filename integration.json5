@@ -2,16 +2,16 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": ["github>coopnorge/github-workflow-renovate"],
     "packageRules": [
-        // Automerge minor and patch updates, labeled with the update type
+        // Automerge minor, patch and digest updates, labeled with the update type
         {
-            "matchFileNames": ["**/*.csproj", ".github/workflows/**"],
-            "matchUpdateTypes": ["patch", "minor"],
+            "matchFileNames": ["**/*.csproj", ".github/workflows/**", "**/Dockerfile*"],
+            "matchUpdateTypes": ["patch", "minor", "digest"],
             "addLabels": ["{{updateType}}"],
             "automerge": true,
         },
         // Disable automerge for major updates, since they can be breaking and need a review
         {
-            "matchFileNames": ["**/*.csproj", ".github/workflows/**"],
+            "matchFileNames": ["**/*.csproj", ".github/workflows/**", "**/Dockerfile*"],
             "matchUpdateTypes": ["major"],
             "addLabels": ["{{updateType}}"],
             "automerge": false,
