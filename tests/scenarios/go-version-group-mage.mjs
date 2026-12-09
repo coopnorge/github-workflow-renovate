@@ -12,7 +12,9 @@ const setupGo = sha('setup-go-v7.0.0');
 // version group in go.json5 only matches `golang`, so the image is updated in
 // mage's own "Go and Golangci-lint versions" group, together with the Go
 // version of the setup-mage action. The go directive in go.mod is updated in a
-// separate PR.
+// separate PR. Because mage does not disable the built-in github-actions
+// uses-with manager for setup-go's go-version, Renovate also opens a
+// `renovate/go-1.x` PR via `actions/go-versions`.
 export default {
   description: 'keeps the go directive of coopnorge/mage out of its golang tooling image PR',
   github: {
@@ -88,6 +90,15 @@ export default {
     `,
   },
   branches: {
+    'renovate/go-1.x': {
+      changes: {
+        '.github/actions/setup-mage/action.yaml': [
+          '-        go-version: "1.27.3" # renovate: datasource=docker depName=docker.io/library/golang',
+          '+        go-version: "1.27.4" # renovate: datasource=docker depName=docker.io/library/golang',
+        ],
+      },
+      pr: { title: 'chore(deps): update dependency go to v1.27.4', state: 'merged' },
+    },
     'renovate/go-version': {
       changes: {
         'go.mod': ['-go 1.27.3', '+go 1.27.4'],
