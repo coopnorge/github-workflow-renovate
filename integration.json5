@@ -4,14 +4,14 @@
     "packageRules": [
         // Automerge minor and patch updates, labeled with the update type
         {
-            "matchManagers": ["nuget"],
+            "matchFileNames": ["**/*.csproj", ".github/workflows/**"],
             "matchUpdateTypes": ["patch", "minor"],
             "addLabels": ["{{updateType}}"],
             "automerge": true,
         },
         // Disable automerge for major updates, since they can be breaking and need a review
         {
-            "matchManagers": ["nuget"],
+            "matchFileNames": ["**/*.csproj", ".github/workflows/**"],
             "matchUpdateTypes": ["major"],
             "addLabels": ["{{updateType}}"],
             "automerge": false,
