@@ -11,6 +11,15 @@
       "matchDepTypes": ["requires-python"],
       "enabled": false
     },
+    // Disable python version updates in GitHub Actions (actions/setup-python `python-version`).
+    // A new minor python can lack wheels for compiled dependencies (sqlglotrs had none for 3.15),
+    // which breaks CI. Repositories upgrade python deliberately, as with requires-python above.
+    {
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["uses-with"],
+      "matchDepNames": ["python"],
+      "enabled": false
+    },
     // Dagster Package Group
     {
       "matchManagers": ["pep621", "poetry", "pip_requirements"],
