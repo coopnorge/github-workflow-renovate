@@ -37,6 +37,22 @@
             "datasourceTemplate": "github-digest",
             "versioningTemplate": "git",
         },
+        {
+            // Track internal coopnorge workflows/actions pinned to a SHA with the version in a comment:
+            // `@<sha> # vX.Y.Z`. The SHA and the version comment are bumped together to the latest tag.
+            //
+            // For coopnorge/mage this reports the same package as the github.com/coopnorge/mage Go module, so both
+            // are updated in one PR by the "coopnorge mage" group in go.json5 and the workflow never lags behind go.mod.
+            "customType": "regex",
+            "managerFilePatterns": [
+                "/^\\.github/(workflows|actions)/.+\\.ya?ml$/",
+            ],
+            "matchStrings": [
+                "uses:\\s*(?<depName>coopnorge/[^/@\\s]+)[^@\\s]*@(?<currentDigest>[a-f0-9]{40})\\s+#\\s+(?<currentValue>v[^\\s]+)",
+            ],
+            "datasourceTemplate": "github-tags",
+            "versioningTemplate": "semver-coerced",
+        },
     ],
     "packageRules": [
         {
