@@ -96,10 +96,10 @@ or environment deployment plumbing:
   as `values-dev.yaml`, `values-staging.yaml`, and `values-production.yaml`).
   Base `values.yaml` updates stay in the changelog.
 
-For grouped or multi-file PRs, `skip-changelog` is added only when every
-upgrade in the PR matches one of these rules. A PR that updates both a skipped
-path and a runtime file (for example `go.mod` and `magefiles/go.mod`, or
-`Dockerfile` and `devtools/Dockerfile`) remains in the changelog.
+For grouped or multi-file PRs, `skip-changelog` is added only when every upgrade
+in the PR matches one of these rules. A PR that updates both a skipped path and
+a runtime file (for example `go.mod` and `magefiles/go.mod`, or `Dockerfile` and
+`devtools/Dockerfile`) remains in the changelog.
 
 ### Policy bot config update for auto-merge
 
