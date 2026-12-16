@@ -87,7 +87,7 @@ or environment deployment plumbing:
   `.github/actions/` in repositories that do not ship workflows or actions
   (repositories not matching `github-workflow*`, `github-action*`,
   `engineering-github-actions`, or `mage`).
-- Internal Coop devtool Docker images under
+- Internal Coop dev-tool Docker images under
   `ghcr.io/coopnorge/engineering-docker-images/**` and their
   `europe-north1-docker.pkg.dev/engineering-production-af50/images/` mirrors.
 - Files under `magefiles/`, `devtools/`, `docker-compose/`, and
