@@ -123,7 +123,7 @@ export default {
       pr: {
         title: `chore(deps): pin actions/checkout action to ${checkoutV422.slice(0, 7)}`,
         state: 'merged',
-        labels: ['actions/checkout', 'dependencies', 'renovate', 'renovate:pinDigest'],
+        labels: ['actions/checkout', 'dependencies', 'renovate', 'renovate:pinDigest', 'skip-changelog'],
       },
     },
     'renovate/golang-x-packages': {
@@ -151,7 +151,7 @@ export default {
       pr: {
         title: 'chore(deps): update docker.io/library/nginx docker tag to v1.27.0',
         state: 'open',
-        labels: ['dependencies', 'development', 'docker.io/library/nginx', 'renovate', 'renovate:minor'],
+        labels: ['dependencies', 'development', 'docker.io/library/nginx', 'renovate', 'renovate:minor', 'skip-changelog'],
       },
     },
   },

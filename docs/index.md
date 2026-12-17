@@ -72,6 +72,35 @@ This ensures policy-bot rules matching a lower-impact label (such as
 `renovate:patch`) cannot accidentally match a grouped PR that also contains a
 `minor` or `major` update.
 
+#### Automatic `skip-changelog` label
+
+Renovate adds the `skip-changelog` label (used by `release-drafter` to exclude
+PRs from release notes) when every upgrade in a PR is non-product tooling, CI,
+or environment deployment plumbing:
+
+- Internal Coop reusable workflows, actions, and Mage
+  (`coopnorge/github-workflow-*`, `coopnorge/github-action-*`,
+  `coopnorge/github-actions-*`, `coopnorge/engineering-github-actions`,
+  `coopnorge/mage`, and `github.com/coopnorge/mage`), plus
+  `github.com/magefile/mage` outside `coopnorge/mage`.
+- GitHub Actions and workflow updates under `.github/workflows/` and
+  `.github/actions/` in repositories that do not ship workflows or actions
+  (repositories not matching `github-workflow*`, `github-action*`,
+  `engineering-github-actions`, or `mage`).
+- Internal Coop dev-tool Docker images under
+  `ghcr.io/coopnorge/engineering-docker-images/**` and their
+  `europe-north1-docker.pkg.dev/engineering-production-af50/images/` mirrors.
+- Files under `magefiles/`, `devtools/`, `docker-compose/`, and
+  `docker-compose*.yaml` / `compose*.yaml` files.
+- Environment-specific Helm values deployment bumps (`values-<env>.yaml`, such
+  as `values-dev.yaml`, `values-staging.yaml`, and `values-production.yaml`).
+  Base `values.yaml` updates stay in the changelog.
+
+For grouped or multi-file PRs, `skip-changelog` is added only when every upgrade
+in the PR matches one of these rules. A PR that updates both a skipped path and
+a runtime file (for example `go.mod` and `magefiles/go.mod`, or `Dockerfile` and
+`devtools/Dockerfile`) remains in the changelog.
+
 ### Policy bot config update for auto-merge
 
 If you have auto-merge workflows, configure policy-bot with the username
