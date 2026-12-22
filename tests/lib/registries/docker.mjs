@@ -43,3 +43,24 @@ export function dockerHubImage(image, tags) {
     ])),
   };
 }
+
+/**
+ * OCI/Docker Registry v2 responses for a repository on a custom registry host
+ * (such as Google Artifact Registry `europe-docker.pkg.dev`).
+ *
+ * @param {string} host registry hostname, such as `europe-docker.pkg.dev`
+ * @param {string} repository repository path, such as `helmbasecharts-shared-5ebb/coop-helm-charts/coop-app-chart`
+ * @param {string[]} tags list of tags returned by `/v2/<repository>/tags/list`
+ */
+export function ociRegistryTags(host, repository, tags) {
+  const base = `https://${host}/v2/${repository}`;
+  return {
+    [`https://${host}/v2/`]: {},
+    [`${base}/tags/list?n=10000`]: { name: repository, tags },
+    ...Object.fromEntries(tags.map((tag) => [
+      // No OCI annotations, so no source repository and no release notes.
+      `${base}/manifests/${tag}`,
+      { status: 404, body: { errors: [{ code: 'MANIFEST_UNKNOWN' }] } },
+    ])),
+  };
+}
