@@ -47,7 +47,14 @@
             ],
             "matchPackageNames": [
                 "europe-docker.pkg.dev/helmbasecharts-shared-5ebb/coop-helm-charts/**"
-            ]
+            ],
+            // OCI Helm charts use the docker datasource, which defaults to docker
+            // versioning and treats prerelease suffixes (e.g. -alpha.357.1308) as
+            // incompatible image variants. Use semver versioning and allow only
+            // stable releases so charts temporarily pinned to an alpha build still
+            // update to the latest stable release.
+            "versioning": "semver",
+            "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/"
         },
     ],
 }
