@@ -124,7 +124,7 @@ export default {
       pr: {
         title: `chore(deps): update coopnorge/github-workflow-shared digest to ${newMain.slice(0, 7)}`,
         state: 'merged',
-        labels: ['coopnorge/github-workflow-shared', 'dependencies', 'renovate', 'renovate:digest'],
+        labels: ['coopnorge/github-workflow-shared', 'dependencies', 'renovate', 'renovate:digest', 'skip-changelog'],
       },
     },
     'renovate/go-example.com-vulnmod-vulnerability': {

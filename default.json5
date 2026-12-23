@@ -37,6 +37,21 @@
             {{~else}}{{../updateType}}\
             {{~/if~}}\
         {{~/with~}}\
+        {{~/if~}}",
+        // Emit `skip-changelog` only when EVERY upgrade in the PR carries the
+        // `{{!skip-changelog}}` comment marker in its `addLabels`. Using a Handlebars
+        // comment marker (which itself compiles to "" and is stripped) instead of raw
+        // `addLabels: ["skip-changelog"]` prevents a skipped file or package from
+        // silencing the changelog of a grouped or multi-file PR that also updates a
+        // runtime dependency (e.g. `go.mod` + `magefiles/go.mod`, or `Dockerfile` +
+        // `devtools/Dockerfile`).
+        "{{~#if upgrades}}\
+        {{~#with (lookupArray upgrades 'addLabels') as |allAddLabels|~}}\
+            {{~#if (and \
+                (equals allAddLabels.length ../upgrades.length) \
+                (equals (replace '^\\[(?:\\[[^\\]]*\"\\{\\{!skip-changelog\\}\\}\"[^\\]]*\\](?:,\\[[^\\]]*\"\\{\\{!skip-changelog\\}\\}\"[^\\]]*\\])*)\\]$' 'ALL' (toJSON allAddLabels)) 'ALL')\
+            )}}skip-changelog{{~/if~}}\
+        {{~/with~}}\
         {{~/if~}}"
     ],
     "semanticCommits": "auto",
@@ -47,6 +62,18 @@
             // config:recommended sets type "fix" for dependencies; force "chore" for all
             "matchPackageNames": ["*"],
             "semanticCommitType": "chore"
+        },
+        {
+            "description": "Skip changelog for local tooling, Mage, and docker-compose paths",
+            "matchFileNames": [
+                "/(^|/)magefiles\\//",
+                "/(^|/)devtools\\//",
+                "/(^|/)docker-compose\\//",
+                "/(^|/)(docker-)?compose(\\.[^/]+)?\\.ya?ml$/"
+            ],
+            "addLabels": [
+                "{{!skip-changelog}}"
+            ]
         }
     ],
     "prHourlyLimit": 5,

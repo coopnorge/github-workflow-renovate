@@ -45,6 +45,43 @@ export function dockerHubImage(image, tags) {
 }
 
 /**
+ * OCI registry v2 responses (such as GHCR or Artifact Registry) for an image.
+ *
+ * @param {string} host registry hostname, such as `ghcr.io`
+ * @param {string} repository repository path, such as `coopnorge/engineering-docker-images/e0/techdocs`
+ * @param {Record<string, { digest: string }>} tags tag -> digest of the manifest
+ * @param {string[]} [extraDigests] additional digests (such as the currently pinned digest) to answer HEAD requests for
+ */
+export function ociImage(host, repository, tags, extraDigests = []) {
+  const base = `https://${host}/v2/${repository}`;
+  return {
+    [`https://${host}/v2/`]: {},
+    [`${base}/tags/list?n=10000`]: { name: repository, tags: Object.keys(tags) },
+    [`${base}/tags/list`]: { name: repository, tags: Object.keys(tags) },
+    ...Object.fromEntries(extraDigests.map((digest) => [
+      `HEAD ${base}/manifests/${digest}`, {
+        headers: { 'content-type': 'application/vnd.oci.image.index.v1+json', 'docker-content-digest': digest },
+        body: '',
+      },
+    ])),
+    ...Object.fromEntries(Object.entries(tags).flatMap(([name, { digest }]) => [
+      [`HEAD ${base}/manifests/${name}`, {
+        headers: { 'content-type': 'application/vnd.oci.image.index.v1+json', 'docker-content-digest': digest },
+        body: '',
+      }],
+      [`${base}/manifests/${name}`, {
+        headers: { 'content-type': 'application/vnd.oci.image.index.v1+json', 'docker-content-digest': digest },
+        body: { schemaVersion: 2, mediaType: 'application/vnd.oci.image.index.v1+json', manifests: [] },
+      }],
+      [`HEAD ${base}/manifests/${digest}`, {
+        headers: { 'content-type': 'application/vnd.oci.image.index.v1+json', 'docker-content-digest': digest },
+        body: '',
+      }],
+    ])),
+  };
+}
+
+/**
  * OCI/Docker Registry v2 responses for a repository on a custom registry host
  * (such as Google Artifact Registry `europe-docker.pkg.dev`).
  *
