@@ -3,7 +3,7 @@ FROM ghcr.io/renovatebot/renovate:44.264.1@sha256:35777dd4aa87beee05ba64c7728a2c
 
 USER root
 
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 
 RUN apt-get update && apt-get install -y curl ca-certificates \
  && rm -rf /var/lib/apt/lists/*
