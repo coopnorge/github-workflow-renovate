@@ -94,5 +94,27 @@
                 "Package": "[{{{depName}}}]({{{sourceUrl}}}) ([changes]({{{sourceUrl}}}/compare/{{{currentDigest}}}..{{{newDigest}}}))"
             },
         },
+        {
+            "description": "Skip changelog for internal Coop workflow, action, and mage updates in all repositories",
+            "matchDatasources": ["github-tags", "github-releases", "github-digest"],
+            "matchPackageNames": [
+                "coopnorge/github-workflow-*",
+                "coopnorge/github-action-*",
+                "coopnorge/github-actions-*",
+                "coopnorge/engineering-github-actions",
+                "coopnorge/mage",
+            ],
+            "addLabels": ["{{!skip-changelog}}"],
+        },
+        {
+            "description": "Skip changelog for GitHub Actions and workflow updates outside workflow and action repositories",
+            "matchRepositories": [
+                "!/^[^/]+\\/(?:github-workflow|github-action|engineering-github-actions$|mage$)/",
+            ],
+            "matchFileNames": [
+                "/^\\.github\\/(workflows|actions)\\/.+\\.ya?ml$/",
+            ],
+            "addLabels": ["{{!skip-changelog}}"],
+        },
     ],
 }

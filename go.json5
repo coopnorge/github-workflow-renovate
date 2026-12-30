@@ -45,6 +45,24 @@
                 "github.com/coopnorge/mage",
                 "coopnorge/mage", // GitHub workflow/action
             ],
+            "addLabels": [
+                "{{!skip-changelog}}",
+            ],
+        },
+        {
+            "description": "Skip changelog for magefile/mage outside coopnorge/mage itself",
+            "matchRepositories": [
+                "!/^[^/]+\\/mage$/",
+            ],
+            "matchDatasources": [
+                "go",
+            ],
+            "matchPackageNames": [
+                "github.com/magefile/mage",
+            ],
+            "addLabels": [
+                "{{!skip-changelog}}",
+            ],
         },
         {
             "groupName": "golang x-packages",

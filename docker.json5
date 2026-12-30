@@ -25,6 +25,21 @@
             "commitMessageSuffix": "({{#if newDigest}}{{newDigestShort}}{{else}}{{newValue}}{{/if}})"
         },
         {
+            "description": "Skip changelog for internal coopnorge devtool images",
+            "matchDatasources": [
+                "docker"
+            ],
+            "matchPackageNames": [
+                "ghcr.io/coopnorge/engineering-docker-images/**",
+                "europe-north1-docker.pkg.dev/engineering-production-af50/images/techdocs",
+                "europe-north1-docker.pkg.dev/engineering-production-af50/images/devtools-*",
+                "europe-north1-docker.pkg.dev/engineering-production-af50/images/poetry-python*",
+            ],
+            "addLabels": [
+                "{{!skip-changelog}}"
+            ]
+        },
+        {
             "groupName": "coopnorge helm base charts",
             "groupSlug": "coop-helm-charts",
             "matchDatasources": [

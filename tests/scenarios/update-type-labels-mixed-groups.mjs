@@ -169,7 +169,7 @@ export default {
       pr: {
         title: 'chore(deps): update minor and major actions',
         state: 'merged',
-        labels: ['actions/a-minor', 'dependencies', 'renovate', 'renovate:major'],
+        labels: ['actions/a-minor', 'dependencies', 'renovate', 'renovate:major', 'skip-changelog'],
       },
     },
     // patch + major -> major
@@ -201,7 +201,7 @@ export default {
       pr: {
         title: 'chore(deps): update digest and patch workflows',
         state: 'merged',
-        labels: ['coopnorge/a-digest', 'dependencies', 'renovate', 'renovate:patch'],
+        labels: ['coopnorge/a-digest', 'dependencies', 'renovate', 'renovate:patch', 'skip-changelog'],
       },
     },
     // pinDigest + minor -> minor (Renovate titles the PR from upgrades[0], which
@@ -218,7 +218,7 @@ export default {
       pr: {
         title: 'chore(deps): pin dependencies',
         state: 'merged',
-        labels: ['actions/b-unpinned', 'dependencies', 'renovate', 'renovate:minor'],
+        labels: ['actions/b-unpinned', 'dependencies', 'renovate', 'renovate:minor', 'skip-changelog'],
       },
     },
   },

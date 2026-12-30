@@ -57,6 +57,21 @@
       "addLabels": [
         "production"
       ],
+    },
+    {
+      "description": "Skip changelog for environment-specific Helm values deployment bumps",
+      "matchManagers": [
+        "helm-values"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchFileNames": [
+        "/(^|/)values-\\w+\\.ya?ml$/"
+      ],
+      "addLabels": [
+        "{{!skip-changelog}}"
+      ],
     }
   ],
   "helm-values": {
